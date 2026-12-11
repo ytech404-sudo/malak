@@ -1,0 +1,428 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --wine: #702d49;
+    --rose: #d98da6;
+    --pink: #f5cbd8;
+    --gold: #c9a56a;
+    --dark: #29131f;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #210f1b, #54253c, #28111e);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 45px 20px;
+    align-items: center;
+    justify-content: center;
+    animation: pageShow .8s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes pageShow {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.top-label {
+    display: block;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+h1, h2 {
+    font-family: 'Amiri', serif;
+}
+
+.intro {
+    text-align: center;
+    width: min(600px, 100%);
+}
+
+.intro h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    color: #ffe0e9;
+    margin-bottom: 10px;
+}
+
+.intro > p {
+    color: #e8cbd6;
+    margin-bottom: 35px;
+}
+
+
+/* الظرف */
+
+.envelope {
+    width: 250px;
+    height: 170px;
+    margin: 0 auto 35px;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.envelope-body {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: #c77d96;
+    border-radius: 5px;
+    box-shadow: 0 15px 40px #0005;
+    background-image:
+        linear-gradient(145deg, transparent 50%, #b66a84 50%),
+        linear-gradient(215deg, transparent 50%, #df9bb0 50%);
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #e5a6b8;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: .7s;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff0f4;
+    font-size: 35px;
+    z-index: 2;
+    transition: .4s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+    transition: .3s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .envelope-heart {
+    opacity: 0;
+}
+
+.main-btn {
+    background: linear-gradient(135deg, #efb6c7, #d7839f);
+    color: #401b2b;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 14px 35px;
+    border-radius: 50px;
+    border: none;
+    box-shadow: 0 8px 25px #d7839f35;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #d7839f55;
+}
+
+.hint {
+    display: block;
+    margin-top: 18px;
+    color: #cdaeba;
+    font-size: 12px;
+}
+
+
+/* رسالة الاعتذار */
+
+.letter-wrapper {
+    position: relative;
+    width: min(700px, 100%);
+    padding: 45px 35px;
+    text-align: center;
+    color: #65344a;
+    background: #fff8ee;
+    border: 7px double #d9b7a0;
+    border-radius: 8px;
+    box-shadow: 0 20px 70px #0005;
+}
+
+.letter-decoration {
+    color: #c87994;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.letter-small-title {
+    color: #ad7789;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.letter-wrapper h2 {
+    font-size: 38px;
+    color: #843c5b;
+    margin: 12px 0 25px;
+}
+
+.apology-text {
+    text-align: right;
+    font-size: 16px;
+    line-height: 2.4;
+    color: #664858;
+    margin-bottom: 25px;
+}
+
+.apology-text p {
+    margin-bottom: 15px;
+}
+
+.apology-end {
+    color: #a13f67;
+    font-weight: 800;
+}
+
+.letter-footer {
+    display: block;
+    margin-top: 25px;
+    color: #b58c79;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+
+/* صفحة الحب */
+
+.love-container {
+    width: min(950px, 100%);
+    text-align: center;
+}
+
+.love-container > h1 {
+    color: #ffe0e9;
+    font-size: clamp(32px, 5vw, 46px);
+    margin-bottom: 35px;
+}
+
+
+/* الصور */
+
+.photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.photo {
+    height: 270px;
+    padding: 8px;
+    background: #fff3f3;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px #0004;
+    transform: rotate(-1deg);
+    transition: .3s;
+}
+
+.photo:nth-child(2) {
+    transform: rotate(1deg);
+}
+
+.photo:hover {
+    transform: translateY(-8px) rotate(0);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+
+/* رسالة الحب */
+
+.love-letter {
+    background: #fff8ee;
+    color: #674253;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: right;
+    line-height: 2.5;
+    box-shadow: 0 15px 40px #0003;
+    border: 1px solid #e8c9b7;
+}
+
+.heart-icon {
+    text-align: center;
+    color: #cf7895;
+    font-size: 40px;
+}
+
+.love-letter h2 {
+    text-align: center;
+    color: #853c5b;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.love-letter p {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.final-love {
+    text-align: center;
+    color: #a43e66;
+    font-size: 20px !important;
+    font-weight: 800;
+    margin-top: 25px;
+}
+
+
+/* الأغنية */
+
+.music-section {
+    margin: 35px auto;
+    padding: 30px 20px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 18px;
+}
+
+.music-icon {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.music-section h2 {
+    color: #ffe0e9;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.music-section p {
+    color: #e3c4d0;
+    margin-bottom: 20px;
+}
+
+.music-section audio {
+    width: min(450px, 100%);
+}
+
+
+/* التوقيع */
+
+.signature {
+    padding: 35px 15px;
+    border-top: 1px solid #ffffff25;
+}
+
+.signature span {
+    color: var(--gold);
+    font-size: 14px;
+}
+
+.signature h2 {
+    color: #ffe0e9;
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.signature p {
+    color: #caa9b6;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+
+/* القلوب المتحركة */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e9a8bd55;
+    pointer-events: none;
+    z-index: -1;
+    animation: floatHeart linear forwards;
+}
+
+@keyframes floatHeart {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* الموبايل */
+
+@media (max-width: 650px) {
+
+    .page {
+        padding: 30px 15px;
+    }
+
+    .letter-wrapper {
+        padding: 35px 20px;
+    }
+
+    .letter-wrapper h2 {
+        font-size: 32px;
+    }
+
+    .apology-text {
+        font-size: 14px;
+    }
+
+    .photos {
+        gap: 8px;
+    }
+
+    .photo {
+        height: 150px;
+        padding: 5px;
+    }
+
+    .love-letter {
+        padding: 25px 20px;
+    }
+
+    .love-letter p {
+        font-size: 14px;
+    }
+
+    .love-letter h2 {
+        font-size: 30px;
+    }
+
+    .signature h2 {
+        font-size: 27px;
+    }
+}
